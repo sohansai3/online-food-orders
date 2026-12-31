@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — BiteRush{% endblock %}
+{% block content %}
+<section class="page-section dashboard">
+  <div class="page-heading"><span class="eyebrow">ADMIN CONSOLE</span><h1>Platform overview</h1></div>
+  <div class="stats-grid">
+    <article><span>Total users</span><strong>{{ stats.users }}</strong></article>
+    <article><span>Restaurants</span><strong>{{ stats.restaurants }}</strong></article>
+    <article><span>Orders</span><strong>{{ stats.orders }}</strong></article>
+    <article><span>Revenue</span><strong>${{ "%.2f"|format(stats.revenue) }}</strong></article>
+  </div>
+  <div class="admin-grid">
+    <div class="dashboard-table-card"><h2>Recent orders</h2><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Restaurant</th><th>Total</th><th>Status</th></tr></thead><tbody>
+      {% for order in recent_orders %}<tr><td>#{{ "%04d"|format(order.id) }}</td><td>{{ order.customer_name }}</td><td>{{ order.restaurant_name }}</td><td>${{ "%.2f"|format(order.total) }}</td><td><span class="status {{ order.status|lower|replace(' ','-') }}">{{ order.status }}</span></td></tr>
+      {% else %}<tr><td colspan="5">No orders yet.</td></tr>{% endfor %}
+    </tbody></table></div></div>
+    <div class="dashboard-table-card"><h2>Users</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody>
+      {% for user in users %}<tr><td>{{ user.name }}</td><td>{{ user.email }}</td><td>{{ user.role }}</td></tr>{% endfor %}
+    </tbody></table></div></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BiteRush{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="BiteRush home">
+      <span class="brand-mark">B</span><span>BiteRush</span>
+    </a>
+    <nav class="nav-links">
+      <a href="{{ url_for('index') }}">Restaurants</a>
+      {% if current_user %}
+        <a href="{{ url_for('orders') }}">My Orders</a>
+        {% if current_user.role in ['restaurant','admin'] %}
+          <a href="{{ url_for('restaurant_dashboard') }}">Dashboard</a>
+        {% endif %}
+      {% endif %}
+    </nav>
+    <div class="nav-actions">
+      {% if current_user %}
+        <span class="user-chip">{{ current_user.name.split()[0] }}</span>
+        <a class="text-link" href="{{ url_for('logout') }}">Log out</a>
+      {% else %}
+        <a class="text-link" href="{{ url_for('login') }}">Log in</a>
+        <a class="button button-small" href="{{ url_for('register') }}">Sign up</a>
+      {% endif %}
+      <a class="cart-button" href="{{ url_for('cart_page') }}" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6m3 13h.01M18 20h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="cart-count">{{ cart_count }}</span>
+      </a>
+    </div>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">B</span><span>BiteRush</span></a>
+    <p>Good food, delivered with care.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Your Cart — BiteRush{% endblock %}
+{% block content %}
+<section class="page-section">
+  <div class="page-heading"><span class="eyebrow">YOUR ORDER</span><h1>Cart</h1></div>
+  {% if lines %}
+    <div class="cart-layout">
+      <div class="cart-items">
+        {% for line in lines %}
+          <article class="cart-line">
+            <img src="{{ line.item.image }}" alt="{{ line.item.name }}">
+            <div class="cart-line-info">
+              <p>{{ line.item.restaurant_name }}</p>
+              <h3>{{ line.item.name }}</h3>
+              <strong>${{ "%.2f"|format(line.item.price) }}</strong>
+            </div>
+            <form class="quantity" action="{{ url_for('update_cart') }}" method="post">
+              <input type="hidden" name="item_id" value="{{ line.item.id }}">
+              <button name="quantity" value="{{ line.quantity - 1 }}" type="submit">−</button>
+              <span>{{ line.quantity }}</span>
+              <button name="quantity" value="{{ line.quantity + 1 }}" type="submit">+</button>
+            </form>
+          </article>
+        {% endfor %}
+        <form action="{{ url_for('clear_cart') }}" method="post"><button class="text-button" type="submit">Clear cart</button></form>
+      </div>
+      <aside class="summary-card">
+        <h2>Order summary</h2>
+        <div><span>Subtotal</span><strong>${{ "%.2f"|format(subtotal) }}</strong></div>
+        <div><span>Delivery</span><strong>${{ "%.2f"|format(delivery_fee) }}</strong></div>
+        <div><span>Tax</span><strong>${{ "%.2f"|format(tax) }}</strong></div>
+        <div class="summary-total"><span>Total</span><strong>${{ "%.2f"|format(grand_total) }}</strong></div>
+        <a class="button button-full" href="{{ url_for('checkout') }}">Go to checkout</a>
+      </aside>
+    </div>
+  {% else %}
+    <div class="empty-state"><h2>Your cart is empty</h2><p>Add something delicious to get started.</p><a class="button" href="{{ url_for('index') }}">Browse restaurants</a></div>
+  {% endif %}
+</section>
+{% endblock %}

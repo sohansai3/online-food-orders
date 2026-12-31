@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ restaurant.name }} — BiteRush{% endblock %}
+{% block content %}
+<section class="restaurant-hero" style="--restaurant-image: url('{{ restaurant.image }}')">
+  <div class="restaurant-overlay">
+    <span class="eyebrow">{{ restaurant.cuisine }}</span>
+    <h1>{{ restaurant.name }}</h1>
+    <p>{{ restaurant.description }}</p>
+    <div class="restaurant-meta"><span>★ {{ "%.1f"|format(restaurant.rating) }}</span><span>{{ restaurant.delivery_time }}</span><span>${{ "%.2f"|format(restaurant.delivery_fee) }} delivery</span></div>
+  </div>
+</section>
+<section class="section menu-section">
+  <div class="menu-layout">
+    <aside class="category-list">
+      <strong>Menu</strong>
+      <a class="{% if not category %}active{% endif %}" href="{{ url_for('restaurant', restaurant_id=restaurant.id) }}">All items</a>
+      {% for row in categories %}
+        <a class="{% if category == row.category %}active{% endif %}" href="{{ url_for('restaurant', restaurant_id=restaurant.id, category=row.category) }}">{{ row.category }}</a>
+      {% endfor %}
+    </aside>
+    <div class="menu-grid">
+      {% for item in items %}
+        <article class="menu-card">
+          <img src="{{ item.image }}" alt="{{ item.name }}">
+          <div class="menu-card-body">
+            {% if item.popular %}<span class="popular-label">Popular</span>{% endif %}
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+            <div class="dish-bottom"><strong>${{ "%.2f"|format(item.price) }}</strong>
+              <form action="{{ url_for('add_to_cart') }}" method="post">
+                <input type="hidden" name="item_id" value="{{ item.id }}">
+                <button class="add-button" type="submit" aria-label="Add {{ item.name }}">+</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

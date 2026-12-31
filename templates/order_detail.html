@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ "%04d"|format(order.id) }} — BiteRush{% endblock %}
+{% block content %}
+<section class="page-section">
+  <a class="back-link" href="{{ url_for('orders') }}">← All orders</a>
+  <div class="order-detail-layout">
+    <div>
+      <span class="eyebrow">ORDER #{{ "%04d"|format(order.id) }}</span>
+      <h1>{{ order.restaurant_name }}</h1>
+      <div class="track-card">
+        <div class="track-status"><span class="status {{ order.status|lower|replace(' ','-') }}">{{ order.status }}</span><p>Placed {{ order.created_at[:16].replace('T',' at ') }}</p></div>
+        <div class="track-steps">
+          <div class="track-step active"><span>1</span><p>Confirmed</p></div>
+          <div class="track-step {% if order.status in ['Out for delivery','Delivered'] %}active{% endif %}"><span>2</span><p>Out for delivery</p></div>
+          <div class="track-step {% if order.status == 'Delivered' %}active{% endif %}"><span>3</span><p>Delivered</p></div>
+        </div>
+      </div>
+      <div class="order-items">
+        {% for item in items %}<div><span>{{ item.quantity }} × {{ item.name }}</span><strong>${{ "%.2f"|format(item.price * item.quantity) }}</strong></div>{% endfor %}
+      </div>
+    </div>
+    <aside class="summary-card"><h2>Delivery details</h2><p>{{ order.address }}</p><hr><div><span>Payment</span><strong>{{ order.payment_method }}</strong></div><div class="summary-total"><span>Total</span><strong>${{ "%.2f"|format(order.total) }}</strong></div></aside>
+  </div>
+</section>
+{% endblock %}

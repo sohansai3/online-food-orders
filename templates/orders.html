@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}My Orders — BiteRush{% endblock %}
+{% block content %}
+<section class="page-section">
+  <div class="page-heading"><span class="eyebrow">ORDER HISTORY</span><h1>My orders</h1></div>
+  {% if orders %}
+    <div class="orders-list">
+      {% for order in orders %}
+        <a class="order-card" href="{{ url_for('order_detail', order_id=order.id) }}">
+          <img src="{{ order.restaurant_image }}" alt="{{ order.restaurant_name }}">
+          <div><p>Order #{{ "%04d"|format(order.id) }}</p><h3>{{ order.restaurant_name }}</h3><span>{{ order.created_at[:16].replace('T',' · ') }}</span></div>
+          <div class="order-card-status"><span class="status {{ order.status|lower|replace(' ','-') }}">{{ order.status }}</span><strong>${{ "%.2f"|format(order.total) }}</strong></div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><h2>No orders yet</h2><p>Your next meal is just a few clicks away.</p><a class="button" href="{{ url_for('index') }}">Browse restaurants</a></div>
+  {% endif %}
+</section>
+{% endblock %}

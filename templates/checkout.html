@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Checkout — BiteRush{% endblock %}
+{% block content %}
+<section class="page-section auth-page">
+  <div class="checkout-layout">
+    <form class="form-card" method="post">
+      <span class="eyebrow">FINAL STEP</span><h1>Delivery details</h1>
+      {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+      <label>Delivery address<input type="text" name="address" placeholder="123 Main Street, City" required></label>
+      <fieldset>
+        <legend>Payment method</legend>
+        <label class="payment-option"><input type="radio" name="payment" value="Card" checked><span><b>Credit or debit card</b><small>Demo checkout — no charge</small></span></label>
+        <label class="payment-option"><input type="radio" name="payment" value="Cash"><span><b>Cash on delivery</b><small>Pay when your order arrives</small></span></label>
+      </fieldset>
+      <button class="button button-full" type="submit">Place order · ${{ "%.2f"|format(grand_total) }}</button>
+    </form>
+    <aside class="summary-card">
+      <h2>Your order</h2>
+      {% for item, quantity, line_total in lines %}
+        <div><span>{{ quantity }} × {{ item.name }}</span><strong>${{ "%.2f"|format(line_total) }}</strong></div>
+      {% endfor %}
+      <hr>
+      <div><span>Delivery</span><strong>${{ "%.2f"|format(delivery_fee) }}</strong></div>
+      <div><span>Tax</span><strong>${{ "%.2f"|format(tax) }}</strong></div>
+      <div class="summary-total"><span>Total</span><strong>${{ "%.2f"|format(grand_total) }}</strong></div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

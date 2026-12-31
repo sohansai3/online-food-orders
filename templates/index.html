@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}BiteRush — Food you love, delivered{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">LOCAL FAVORITES · FAST DELIVERY</span>
+    <h1>Crave it.<br><em>We deliver.</em></h1>
+    <p>Discover the best dishes from your neighborhood restaurants.</p>
+    <form class="search" action="{{ url_for('index') }}" method="get">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input name="q" value="{{ search }}" placeholder="Search restaurants or cuisines" aria-label="Search">
+      <button type="submit">Find food</button>
+    </form>
+  </div>
+  <div class="hero-art">
+    <div class="hero-orbit"></div>
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=850&q=90" alt="Fresh healthy bowl">
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div><span class="eyebrow">EXPLORE</span><h2>Popular near you</h2></div>
+  </div>
+  <div class="cuisine-row">
+    <a class="cuisine-chip {% if not cuisine %}active{% endif %}" href="{{ url_for('index') }}">All</a>
+    {% for row in cuisines %}
+      <a class="cuisine-chip {% if cuisine == row.cuisine %}active{% endif %}" href="{{ url_for('index', cuisine=row.cuisine) }}">{{ row.cuisine }}</a>
+    {% endfor %}
+  </div>
+  <div class="restaurant-grid">
+    {% for venue in restaurants %}
+      <a class="restaurant-card" href="{{ url_for('restaurant', restaurant_id=venue.id) }}">
+        <div class="card-image">
+          <img src="{{ venue.image }}" alt="{{ venue.name }}">
+          <span class="time-pill">{{ venue.delivery_time }}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>{{ venue.name }}</h3><span class="rating">★ {{ "%.1f"|format(venue.rating) }}</span></div>
+          <p>{{ venue.cuisine }} · ${{ "%.2f"|format(venue.delivery_fee) }} delivery</p>
+        </div>
+      </a>
+    {% else %}
+      <div class="empty-state"><h3>No restaurants found</h3><p>Try a different search or cuisine.</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section popular-section">
+  <div class="section-heading"><div><span class="eyebrow">TRENDING NOW</span><h2>Most loved dishes</h2></div></div>
+  <div class="dish-grid">
+    {% for dish in popular %}
+      <article class="dish-card">
+        <img src="{{ dish.image }}" alt="{{ dish.name }}">
+        <div>
+          <p class="dish-restaurant">{{ dish.restaurant_name }}</p>
+          <h3>{{ dish.name }}</h3>
+          <div class="dish-bottom"><strong>${{ "%.2f"|format(dish.price) }}</strong>
+            <form action="{{ url_for('add_to_cart') }}" method="post">
+              <input type="hidden" name="item_id" value="{{ dish.id }}">
+              <button class="add-button" type="submit" aria-label="Add {{ dish.name }}">+</button>
+            </form>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
